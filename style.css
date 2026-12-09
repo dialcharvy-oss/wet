@@ -1,0 +1,873 @@
+/* ==========================================================================
+   Breathe & BE — Complete Mobile-First Stylesheet (style.css)
+   Optimized for 375px+ mobile screens & desktop responsiveness
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Reset & Base Variables
+   -------------------------------------------------------------------------- */
+:root {
+    --color-primary: #8A9A86;       /* Sage Green */
+    --color-primary-dark: #6F7F6B;  /* Dark Sage */
+    --color-secondary: #E8DED1;     /* Warm Sand / Ochre */
+    --color-bg: #FDFBF7;            /* Cream Off-White */
+    --color-card-bg: #FFFFFF;       /* Pure White for Cards */
+    --color-text: #2C302E;          /* Deep Slate */
+    --color-text-muted: #6B726E;    /* Soft Muted Gray */
+    --color-accent: #C88A75;        /* Soft Terracotta */
+    --color-border: #E5DFD5;        /* Light Border */
+    --color-placeholder: #F7F4EF;   /* Map/Box Placeholder BG */
+    
+    --font-heading: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+    --font-body: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+    --touch-min: 48px;              /* Standard Minimum Touch Target Size */
+}
+
+/* Global Box Sizing & Anti-Horizontal Scroll Guard */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Media Elements */
+img, picture, video, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header & Sticky Mobile Navigation
+   -------------------------------------------------------------------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    min-height: 64px;
+    transition: var(--transition);
+}
+
+header.scrolled {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    background-color: #FDFBF7;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 0.5px;
+}
+
+/* Hamburger Toggle Button (Min 48px x 48px for touch) */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+}
+
+.menu-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* Hamburger Animation when Active */
+.menu-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Nav Drawer Dropdown */
+header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+}
+
+header nav.active {
+    max-height: 400px;
+    opacity: 1;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 20px;
+    gap: 4px;
+}
+
+header nav li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min); /* 48px minimum touch height */
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+header nav li a:hover,
+header nav li a.active {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Container & Section Layouts
+   -------------------------------------------------------------------------- */
+main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 48px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+section h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--color-text);
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section 1: Hero / Brand Tagline
+   -------------------------------------------------------------------------- */
+#hero {
+    padding-top: 36px;
+    padding-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    text-align: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.target-audience {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    background-color: rgba(138, 154, 134, 0.15);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+#hero h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.hero-content .tagline {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    max-width: 330px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.hero-image {
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   5. Section 2: About Us
+   -------------------------------------------------------------------------- */
+#about {
+    background-color: rgba(232, 222, 209, 0.2);
+    border-radius: var(--radius-lg);
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.brand-story {
+    background-color: var(--color-card-bg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+}
+
+.brand-story p {
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+    color: var(--color-text);
+    line-height: 1.85;
+}
+
+.brand-story p:last-child {
+    margin-bottom: 0;
+}
+
+.brand-story .slogan {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--color-border);
+    text-align: center;
+}
+
+.features-commitments {
+    background-color: var(--color-card-bg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+}
+
+.features-commitments h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text);
+    margin-bottom: 16px;
+}
+
+.features-commitments ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.features-commitments li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.features-commitments li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.about-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-photos img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+/* --------------------------------------------------------------------------
+   6. Section 3: Classes & Pricing (Card Grid & Touch-Friendly Filters)
+   -------------------------------------------------------------------------- */
+.class-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+/* Filter Buttons (Min 48px Height Touch Target) */
+.filter-btn {
+    min-height: var(--touch-min);
+    padding: 0 18px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(138, 154, 134, 0.3);
+}
+
+/* Single-Column Card Stack on Mobile */
+.class-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.class-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.class-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.class-card h3 {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    padding: 16px 20px 6px;
+}
+
+.class-card .price {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    padding: 0 20px 4px;
+}
+
+.class-card .duration {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    padding: 0 20px 6px;
+}
+
+.class-card .note {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    padding: 0 20px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Section 4: Studio & Events
+   -------------------------------------------------------------------------- */
+#studio {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.studio-rules, .regular-events {
+    background-color: var(--color-card-bg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.studio-rules h3, .regular-events h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text);
+    margin-bottom: 16px;
+}
+
+.studio-rules ul, .regular-events ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.studio-rules li, .regular-events li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.95rem;
+}
+
+.studio-rules li::before, .regular-events li::before {
+    content: '•';
+    position: absolute;
+    left: 8px;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.studio-photos, .event-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.studio-photos img, .event-photos img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   8. Section 5: Transport & Hours (Location & Map Placeholder)
+   -------------------------------------------------------------------------- */
+.transport-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-info {
+    background-color: var(--color-card-bg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.contact-info p {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+.contact-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* High Contrast Touch Links (48px Min Height Inline Target Area) */
+.contact-info a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding: 0 4px;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.location-photo img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Map Placeholder Box for Demo Address */
+.map-placeholder {
+    width: 100%;
+    max-width: 100%;
+    height: 240px;
+    background-color: var(--color-placeholder);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.map-placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-placeholder-inner .pin-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.map-placeholder-inner .map-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.map-placeholder-inner .map-subtext {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Section 6: FAQ (Accordion & Card Layout)
+   -------------------------------------------------------------------------- */
+.policies {
+    background-color: var(--color-card-bg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+}
+
+.policies h3, .faq-list h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text);
+    margin-bottom: 14px;
+}
+
+.policies p {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.policies p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.faq-item {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+/* Accordion Question Button (Min 48px Touch Target) */
+.faq-question {
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    gap: 12px;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid var(--color-primary);
+}
+
+.faq-question .icon {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    font-weight: 300;
+    flex-shrink: 0;
+}
+
+/* Accordion Collapsible Answer */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    background-color: var(--color-bg);
+}
+
+.faq-item.active .faq-answer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.faq-answer p {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+.faq-photo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   10. Floating Back-to-Top Button (Min 48px x 48px)
+   -------------------------------------------------------------------------- */
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 999;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+footer {
+    background-color: #2C302E;
+    color: #E8DED1;
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-border);
+}
+
+footer p {
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Desktop & Tablet Media Queries (> 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+    /* Hide Hamburger, Show Desktop Nav Header Horizontal */
+    .menu-toggle {
+        display: none;
+    }
+
+    header nav {
+        position: static;
+        width: auto;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        max-height: none;
+        opacity: 1;
+    }
+
+    header nav ul {
+        flex-direction: row;
+        padding: 0;
+        gap: 8px;
+    }
+
+    header nav li a {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.95rem;
+    }
+
+    section {
+        padding: 64px 24px;
+    }
+
+    /* Grid Layouts for Wider Displays */
+    .about-photos {
+        flex-direction: row;
+    }
+
+    .about-photos img {
+        flex: 1;
+        height: 220px;
+    }
+
+    .class-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .studio-photos {
+        flex-direction: row;
+    }
+
+    .studio-photos img {
+        flex: 1;
+        height: 200px;
+    }
+
+    .transport-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    .map-placeholder {
+        grid-column: 1 / -1;
+        height: 300px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .class-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* Photo Container & AI Caption Styling */
+.photo-container {
+    margin: 0;
+    width: 100%;
+}
+.photo-container img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    display: block;
+}
+.photo-container figcaption {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+}

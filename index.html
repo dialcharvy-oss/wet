@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe & BE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">Breathe & BE</div>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#hero">Tagline</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#classes">Classes & Pricing</a></li>
+                <li><a href="#studio">Studio & Events</a></li>
+                <li><a href="#transport">Transport & Hours</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Brand Tagline -->
+        <section id="hero">
+            <div class="hero-content">
+                <p class="target-audience">久坐的上班族與學生</p>
+                <h1>Breathe & BE</h1>
+                <p class="tagline">A gentle reminder that transformation begins with presence.</p>
+            </div>
+            <div class="hero-image">
+                <figure class="photo-container">
+                    <img src="images/hero.png" alt="沐浴在自然光下的簡約瑜伽教室與木質地板上的瑜伽墊" width="1280" height="720" loading="lazy">
+                    <figcaption>AI-generated illustration / AI 生成示意圖</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section 2: About Us -->
+        <section id="about">
+            <h2>About Us</h2>
+            
+            <div class="brand-story">
+                <p>In a world that constantly asks us to do more, be more, and move faster, we believe there is beauty in slowing down.</p>
+                <p>In taking a breath. In feeling the body. In finding stillness amid the noise. In simply being.</p>
+                <p>Breathe & BE was born from a simple yet profound belief: that within every breath lies an opportunity to return to ourselves.</p>
+                <p>Yoga, to us, is more than a practice of movement. It is a gentle invitation to listen inward, to reconnect with our bodies, to quiet the mind, and to make space for who we truly are — beyond expectations, responsibilities, and the endless demands of everyday life.</p>
+                <p>Here, there is no need to be perfect. No need to keep up. No need to become someone else.</p>
+                <p>Just a space to breathe deeply, move mindfully, and meet yourself exactly where you are.</p>
+                <p>Through breath, movement, and mindful presence, we create space for balance, strength, and a deeper connection with ourselves. Every practice becomes a reminder that wellness is not something we have to chase. Sometimes, it begins when we allow ourselves to pause.</p>
+                <p>Breathe & Be Yoga is a journey back to the present — one breathe, one movement, one moment at a time.</p>
+                <p>Because when we learn to breathe, we learn to listen. When we learn to be, we discover that we are already enough.</p>
+                <p class="slogan">Breathe & BE Where breathe meets being.</p>
+            </div>
+
+            <div class="features-commitments">
+                <h3>Features & commitments</h3>
+                <ul>
+                    <li>每班最多 10 人，老師能照顧到每個人</li>
+                    <li>所有老師完成 200 小時師資培訓</li>
+                    <li>教室提供瑜伽墊與瑜伽磚，空手來就能上課</li>
+                    <li>下課提供一杯熱茶</li>
+                </ul>
+            </div>
+
+            <div class="about-photos">
+                <figure class="photo-container">
+                    <img src="images/about-tea.png" alt="木質桌面上冒著微熱蒸汽的一杯溫熱花草茶與背景瑜伽墊" width="1280" height="720" loading="lazy">
+                    <figcaption>AI-generated illustration / AI 生成示意圖</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section 3: Classes & Pricing -->
+        <section id="classes">
+            <h2>Classes & Pricing</h2>
+
+            <div class="class-filters">
+                <button class="filter-btn active" data-filter="all">全部課程</button>
+                <button class="filter-btn" data-filter="group">團體課</button>
+                <button class="filter-btn" data-filter="card">課卡</button>
+                <button class="filter-btn" data-filter="private">私人課</button>
+            </div>
+
+            <div class="class-cards">
+                <article class="class-card" data-category="group">
+                    <figure class="photo-container">
+                        <img src="images/class-beginner.png" alt="明亮房間內整齊排列的環保瑜伽墊與軟木瑜伽磚" width="1280" height="720" loading="lazy">
+                        <figcaption>AI-generated illustration / AI 生成示意圖</figcaption>
+                    </figure>
+                    <h3>初學者基礎班</h3>
+                    <p class="price">單堂 350 元</p>
+                    <p class="duration">60 分鐘</p>
+                    <p class="note">完全沒經驗也可以</p>
+                </article>
+
+                <article class="class-card" data-category="group">
+                    <img src="images/class-flow.jpg" alt="流動瑜伽">
+                    <h3>流動瑜伽</h3>
+                    <p class="price">單堂 400 元</p>
+                    <p class="duration">75 分鐘</p>
+                    <p class="note">建議上過 5 堂以上</p>
+                </article>
+
+                <article class="class-card" data-category="group">
+                    <img src="images/class-sleep.jpg" alt="睡前舒眠瑜伽">
+                    <h3>睡前舒眠瑜伽</h3>
+                    <p class="price">單堂 350 元</p>
+                    <p class="duration">60 分鐘</p>
+                    <p class="note">晚上 9 點開課</p>
+                </article>
+
+                <article class="class-card" data-category="card">
+                    <img src="images/class-card.jpg" alt="10 堂課卡">
+                    <h3>10 堂課卡</h3>
+                    <p class="price">3,200 元</p>
+                    <p class="duration">效期 4 個月</p>
+                    <p class="note">可上所有團體課</p>
+                </article>
+
+                <article class="class-card" data-category="private">
+                    <img src="images/class-private.jpg" alt="一對一私人課">
+                    <h3>一對一私人課</h3>
+                    <p class="price">1,500 元</p>
+                    <p class="duration">60 分鐘</p>
+                    <p class="note">需提前 3 天預約</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 4: Studio & Events -->
+        <section id="studio">
+            <h2>Studio & Events</h2>
+            
+            <div class="studio-rules">
+                <h3>Studio Features & Rules</h3>
+                <ul>
+                    <li>教室約 20 坪，每班上限 10 人</li>
+                    <li>提供瑜伽墊、瑜伽磚、更衣室與 1 間淋浴間</li>
+                    <li>請提早 10 分鐘到</li>
+                    <li>上課中手機請靜音</li>
+                </ul>
+                <div class="studio-photos">
+                    <img src="images/studio-interior.jpg" alt="Studio interior">
+                    <img src="images/studio-facilities.jpg" alt="Changing room and shower">
+                </div>
+            </div>
+
+            <div class="regular-events">
+                <h3>Regular events</h3>
+                <ul>
+                    <li>戶外晨間瑜伽每月最後一個週六 10:00–11:00，在附近公園，免費，限 20 人，需報名。</li>
+                    <li>新手工作坊每季一次，3 小時，每人 900 元，限 8 人，需報名。</li>
+                </ul>
+                <div class="event-photos">
+                    <figure class="photo-container">
+                        <img src="images/event-outdoor.png" alt="清晨公園綠草地上鋪設的瑜伽墊與樹葉間灑落的金色陽光" width="1280" height="720" loading="lazy">
+                        <figcaption>AI-generated illustration / AI 生成示意圖</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Transport & Hours -->
+        <section id="transport">
+            <h2>Transport & Hours</h2>
+            <div class="transport-container">
+                <div class="contact-info">
+                    <p>地址：台中市北區示意巷 25 號 2 樓</p>
+                    <p>電話：<a href="tel:0912340000">09-1234-0000</a></p>
+                    <p>Instagram：<a href="#instagram" target="_blank" rel="noopener">@Breathe&BE</a></p>
+                    <p>上課時間：週一至週六 08:00–20:00（依課表），週日休息</p>
+                    <p>交通：最近公車站步行約 6 分鐘；教室在 2 樓、沒有電梯；附近有機車停車格，汽車建議停付費停車場。</p>
+                </div>
+
+                <div class="location-photo">
+                    <img src="images/location.jpg" alt="Studio location preview">
+                </div>
+
+                <!-- Map Placeholder Box (Used for demo address) -->
+                <div class="map-placeholder" aria-label="Map Location Placeholder">
+                    <div class="map-placeholder-inner">
+                        <span class="pin-icon">📍</span>
+                        <p class="map-text">地圖預覽區域 (Map Placeholder)</p>
+                        <p class="map-subtext">台中市北區示意巷 25 號 2 樓</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: FAQ -->
+        <section id="faq">
+            <h2>FAQ</h2>
+
+            <div class="policies">
+                <h3>Policies</h3>
+                <p>課前 12 小時以前可免費取消，之後取消會扣一堂；課卡效期內可自由補課。</p>
+                <p>付款：現金、轉帳、行動支付；不收信用卡。</p>
+            </div>
+
+            <div class="faq-list">
+                <h3>FAQ (Q/A)</h3>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Q：完全沒做過瑜伽可以上嗎？</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>答：可以，建議從 60 分鐘的初學者基礎班開始。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Q：需要自己帶瑜伽墊嗎？</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>答：不用，教室提供瑜伽墊與瑜伽磚，也有更衣室與淋浴間。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Q：臨時不能來怎麼辦？</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>答：課前 12 小時以前取消免費，之後取消會扣一堂；課卡效期內可以補課。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Q：可以刷卡嗎？</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>答：目前不收信用卡，可用現金、轉帳或行動支付。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-photo">
+                <img src="images/faq-ambient.jpg" alt="Calm studio ambient photo">
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to Top">↑</button>
+
+    <!-- Footer -->
+    <footer>
+        <p>Breathe & BE — Where breathe meets being.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
